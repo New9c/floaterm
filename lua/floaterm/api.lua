@@ -111,7 +111,7 @@ M.send_cmd = function(opts)
     end
 
     local job_id = vim.b[bufdetails.buf].terminal_job_id
-    vim.api.nvim_chan_send(job_id, opts.cmd .. " \n")
+    vim.api.nvim_chan_send(job_id, "cd " .. vim.fn.expand "%:p:h" .. "&&" .. opts.cmd .. " \n")
     vim.api.nvim_buf_call(bufdetails.buf, function()
       vim.cmd [[normal G]]
     end)
